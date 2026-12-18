@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
+import { normalizeAssetUrl } from '@/lib/utils'
 
 export default function ProjectsClient({ projects }: { projects: any[] }) {
   const { language } = useLanguage()
@@ -90,7 +91,7 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
                 <div className="aspect-video bg-secondary/30 relative overflow-hidden">
                   {project.image_url ? (
                     <Image
-                      src={project.image_url}
+                      src={normalizeAssetUrl(project.image_url) || '/illustrations/projects.svg'}
                       alt={project.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

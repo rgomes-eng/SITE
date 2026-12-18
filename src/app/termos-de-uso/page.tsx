@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Termos de Uso | RGOMES Engenharia',
+  title: 'Termos de Uso',
   description: 'Termos de Uso da RGOMES Engenharia - Conheça as regras e condições para utilização do site e serviços.',
 }
 

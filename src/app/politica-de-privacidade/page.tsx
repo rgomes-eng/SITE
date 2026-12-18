@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidade | RGOMES Engenharia',
+  title: 'Política de Privacidade',
   description: 'Política de Privacidade da RGOMES Engenharia - Conheça como protegemos seus dados pessoais.',
 }
 

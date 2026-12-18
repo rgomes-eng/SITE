@@ -16,16 +16,16 @@ const SERVICES = [
 ] as const
 
 const COMPANY_LINKS = [
-  { href: '/sobre', pt: 'Sobre Nós', en: 'About Us' },
+  { href: '/about', pt: 'Sobre Nós', en: 'About Us' },
   { href: '/trabalhe-conosco', pt: 'Trabalhe Conosco', en: 'Work with Us' },
   { href: '/projects', pt: 'Projetos', en: 'Projects' },
-  { href: '/tecnologia', pt: 'Tecnologia', en: 'Technology' },
+  { href: '/servicos/tecnologia', pt: 'Tecnologia', en: 'Technology' },
 ] as const
 
 const SOCIAL_LINKS = [
-  { icon: FaFacebook, href: CONTACT.SOCIAL.FACEBOOK, color: 'hover:text-blue-500' },
-  { icon: FaInstagram, href: CONTACT.SOCIAL.INSTAGRAM, color: 'hover:text-pink-500' },
-  { icon: FaWhatsapp, href: CONTACT.SOCIAL.WHATSAPP, color: 'hover:text-green-500' },
+  { icon: FaFacebook, href: CONTACT.SOCIAL.FACEBOOK, label: 'Facebook', color: 'hover:text-blue-500' },
+  { icon: FaInstagram, href: CONTACT.SOCIAL.INSTAGRAM, label: 'Instagram', color: 'hover:text-pink-500' },
+  { icon: FaWhatsapp, href: CONTACT.SOCIAL.WHATSAPP, label: 'WhatsApp', color: 'hover:text-green-500' },
 ] as const
 
 export default function Footer() {
@@ -43,12 +43,13 @@ export default function Footer() {
               {APP.DESCRIPTION}
             </p>
             <div className="flex gap-4">
-              {SOCIAL_LINKS.map(({ icon: Icon, href, color }, i) => (
+              {SOCIAL_LINKS.map(({ icon: Icon, href, label, color }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className={`w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center text-gray-400 ${color} hover:bg-secondary/80 transition-colors`}
                 >
                   <Icon size={20} />
@@ -113,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border mt-12 pt-8">
+        <div className="border-t border-border mt-12 pt-8 pb-12 sm:pb-4 sm:pr-44">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
               {new Date().getFullYear()} {APP.NAME}. {isPt ? 'Todos os direitos reservados.' : 'All rights reserved.'}

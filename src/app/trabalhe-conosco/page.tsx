@@ -4,7 +4,7 @@ import Container from '@/components/common/Container'
 import Section from '@/components/common/Section'
 
 export const metadata: Metadata = {
-  title: 'Trabalhe Conosco | RGOMES Engenharia',
+  title: 'Trabalhe Conosco',
   description: 'Junte-se à equipe RGOMES Engenharia. Envie seu currículo e faça parte dos nossos projetos de excelência em Manaus.',
 }
 

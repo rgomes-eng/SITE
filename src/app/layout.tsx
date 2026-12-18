@@ -10,7 +10,6 @@ import { createMetadata } from '@/lib/metadata'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = createMetadata({
-  title: 'RGOMES Engenharia',
   description: 'Engenharia civil de excelência em Manaus. Construção, reformas, manutenção e projetos com qualidade e inovação.',
   keywords: ['engenharia civil', 'construção', 'reformas', 'manaus', 'rgomes engenharia', 'obras civis'],
 })

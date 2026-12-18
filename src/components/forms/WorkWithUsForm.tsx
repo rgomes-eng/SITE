@@ -16,6 +16,7 @@ interface FormData {
   experience: string
   education: string
   message: string
+  company_website?: string
   file: FileList
   data_sharing_consent: boolean
   privacy_policy_consent: boolean
@@ -25,6 +26,7 @@ interface FormData {
 export default function WorkWithUsForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [fileName, setFileName] = useState('')
   
   // Estados para modais de políticas
@@ -47,12 +49,15 @@ export default function WorkWithUsForm() {
     const files = e.target.files
     if (files && files.length > 0) {
       setFileName(files[0].name)
+    } else {
+      setFileName('')
     }
   }
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true)
     setSubmitStatus('idle')
+    setSubmitError(null)
 
     try {
       const formData = new FormData()
@@ -85,6 +90,8 @@ export default function WorkWithUsForm() {
         reset()
         setFileName('')
       } else {
+        const json = await response.json().catch(() => ({}))
+        setSubmitError(json.error || null)
         setSubmitStatus('error')
       }
     } catch (error) {
@@ -123,6 +130,16 @@ export default function WorkWithUsForm() {
   return (
     <div className="rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur-sm p-8">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="work-company-website">Website</label>
+          <input
+            id="work-company-website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register('company_website')}
+          />
+        </div>
         <div className="grid md:grid-cols-2 gap-6">
           {/* Nome */}
           <div>
@@ -260,6 +277,7 @@ export default function WorkWithUsForm() {
             <input
               {...register('file', { 
                 required: 'Anexe seu currículo',
+                onChange: handleFileChange,
                 validate: (files) => {
                   if (!files || files.length === 0) return 'Anexe seu currículo'
                   const file = files[0]
@@ -277,7 +295,6 @@ export default function WorkWithUsForm() {
               })}
               type="file"
               accept=".pdf,.docx,.doc,.jpg,.jpeg,.png"
-              onChange={handleFileChange}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary/20 file:text-primary hover:file:bg-primary/30 file:cursor-pointer cursor-pointer focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
               suppressHydrationWarning={true}
             />
@@ -384,7 +401,7 @@ export default function WorkWithUsForm() {
         {submitStatus === 'error' && (
           <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
             <p className="text-red-400">
-              Erro ao enviar currículo. Por favor, tente novamente ou entre em contato pelo WhatsApp.
+              {submitError || 'Erro ao enviar currículo. Por favor, tente novamente ou entre em contato pelo WhatsApp.'}
             </p>
           </div>
         )}

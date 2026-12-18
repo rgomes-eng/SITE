@@ -19,7 +19,7 @@ const projectContent: Record<string, {
     title: 'Edificação Residencial',
     subtitle: 'Construções residenciais com qualidade e conforto',
     description: 'Desenvolvemos projetos residenciais completos, desde casas unifamiliares até condomínios de alto padrão. Nossa equipe garante qualidade em cada etapa, desde o projeto arquitetônico até a entrega final, com atenção especial aos detalhes e às necessidades dos moradores.',
-    image_url: '/illustrations/SITE_Residencial3_16x9.png',
+    image_url: '/illustrations/residencial-destaque.webp',
     features: [
       'Projetos arquitetônicos personalizados',
       'Construção de casas e sobrados',
@@ -47,9 +47,9 @@ const projectContent: Record<string, {
       'Atendimento personalizado e suporte pós-obra'
     ],
     gallery: [
-      '/illustrations/SITE_Residencial3_16x9.png',
-      '/illustrations/SITE_Residencial4.png',
-      '/illustrations/Campo_de_Obra.png'
+      '/illustrations/residencial-destaque.webp',
+      '/illustrations/residencial-detalhe.webp',
+      '/illustrations/campo-obras.webp'
     ],
     details: [
       'Construção de zero com fundações e estrutura',
@@ -63,7 +63,7 @@ const projectContent: Record<string, {
     title: 'Reforma Corporativa',
     subtitle: 'Transformação de espaços comerciais e industriais',
     description: 'Especializados em reformas corporativas, transformamos espaços existentes em ambientes modernos e funcionais. Nossos projetos otimizam o uso do espaço, melhoram a produtividade e valorizam o imóvel, com mínimo impacto nas operações do cliente.',
-    image_url: '/illustrations/[Projetos]Reforma Corporativa.png',
+    image_url: '/illustrations/reforma-corporativa.webp',
     features: [
       'Reformas de escritórios e salas comerciais',
       'Adaptação de espaços industriais',
@@ -94,9 +94,9 @@ const projectContent: Record<string, {
       'Valorização imediata do imóvel após reforma'
     ],
     gallery: [
-      '/illustrations/[Projetos]Reforma Corporativa.png',
-      '/illustrations/MeetingRoom.png',
-      '/illustrations/BIM_Office.png'
+      '/illustrations/reforma-corporativa.webp',
+      '/illustrations/meeting-room.webp',
+      '/backgrounds/bim-office.webp'
     ],
     details: [
       'Demolições controladas e preparação',
@@ -110,7 +110,7 @@ const projectContent: Record<string, {
     title: 'Infraestrutura Industrial',
     subtitle: 'Obras civis para indústria e logística',
     description: 'Executamos obras de infraestrutura industrial com foco em segurança, durabilidade e eficiência operacional. Galpões industriais, plataformas de carga, vias internas e estruturas de suporte são construídos seguindo as mais rigorosas normas técnicas.',
-    image_url: '/illustrations/SITE_Tecnologia_Infra.png',
+    image_url: '/illustrations/tecnologia-infra.webp',
     features: [
       'Galpões industriais e armazéns',
       'Plataformas de carga e descarga',
@@ -141,9 +141,9 @@ const projectContent: Record<string, {
       'Capacidade de execução em grandes áreas e volumes'
     ],
     gallery: [
-      '/illustrations/SITE_Tecnologia_Infra.png',
-      '/illustrations/BIM_CPU.png',
-      '/illustrations/Obra.png'
+      '/illustrations/tecnologia-infra.webp',
+      '/illustrations/bim-cpu.webp',
+      '/illustrations/obra-industrial.webp'
     ],
     details: [
       'Terraplanagem e preparação do terreno',
@@ -157,7 +157,7 @@ const projectContent: Record<string, {
     title: 'Manutenção Predial',
     subtitle: 'Conservação e manutenção de edificações',
     description: 'Programas completos de manutenção predial para garantir a durabilidade e segurança das edificações. Oferecemos serviços de conservação, reparos e modernização, com equipes especializadas e materiais de qualidade.',
-    image_url: '/illustrations/SITE_Manutenção.png',
+    image_url: '/illustrations/manutencao-shopping.webp',
     features: [
       'Manutenção preventiva e corretiva',
       'Reparos estruturais',
@@ -188,9 +188,9 @@ const projectContent: Record<string, {
       'Garantia em todos os serviços executados'
     ],
     gallery: [
-      '/illustrations/SITE_Manutenção.png',
-      '/illustrations/SITE_ManutençãoShopping.png',
-      '/illustrations/Secretária.png'
+      '/illustrations/manutencao-shopping.webp',
+      '/illustrations/manutencao-shopping.webp',
+      '/illustrations/secretaria.webp'
     ],
     details: [
       'Inspeções periódicas e laudos técnicos',
@@ -204,7 +204,7 @@ const projectContent: Record<string, {
     title: 'Condomínio Residencial',
     subtitle: 'Complexos residenciais completos e modernos',
     description: 'Desenvolvemos condomínios residenciais completos, com infraestrutura moderna e áreas comuns bem planejadas. Nossos projetos priorizam a qualidade de vida dos moradores, segurança e valorização do patrimônio.',
-    image_url: '/illustrations/SITE_OBRAGRANDE2.png',
+    image_url: '/illustrations/obra-grande.webp',
     features: [
       'Projetos arquitetônicos integrados',
       'Infraestrutura completa de utilidades',
@@ -233,9 +233,9 @@ const projectContent: Record<string, {
       'Pós-entrega com suporte à administração do condomínio'
     ],
     gallery: [
-      '/illustrations/SITE_OBRAGRANDE2.png',
-      '/illustrations/SITE_Residencial3_16x9.png',
-      '/illustrations/HomeNight.png'
+      '/illustrations/obra-grande.webp',
+      '/illustrations/residencial-destaque.webp',
+      '/illustrations/home-night.webp'
     ],
     details: [
       'Planejamento urbanístico integrado',
@@ -249,7 +249,7 @@ const projectContent: Record<string, {
     title: 'Centro Comercial',
     subtitle: 'Ampliação e modernização de espaços comerciais',
     description: 'Especialistas em projetos comerciais, realizamos ampliações, reformas e adequações de shoppings, lojas e galpões comerciais. Nossas obras minimizam impactos na operação do negócio e entregam resultados que valorizam o imóvel.',
-    image_url: '/illustrations/SITE_ManutençãoShopping.png',
+    image_url: '/illustrations/manutencao-shopping.webp',
     features: [
       'Ampliação de áreas comerciais',
       'Reformas em áreas operacionais',
@@ -279,9 +279,9 @@ const projectContent: Record<string, {
       'Entrega rápida sem comprometer a qualidade'
     ],
     gallery: [
-      '/illustrations/SITE_ManutençãoShopping.png',
-      '/illustrations/[Projetos]Reforma Corporativa.png',
-      '/illustrations/MeetingRoom.png'
+      '/illustrations/manutencao-shopping.webp',
+      '/illustrations/reforma-corporativa.webp',
+      '/illustrations/meeting-room.webp'
     ],
     details: [
       'Diagnóstico técnico completo do espaço',
@@ -311,10 +311,10 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   }
 
   return {
-    title: `${project.title} | RGOMES Engenharia`,
+    title: project.title,
     description: project.description,
     openGraph: {
-      title: project.title,
+      title: `${project.title} | RGOMES Engenharia`,
       description: project.description,
       images: [project.image_url],
     },

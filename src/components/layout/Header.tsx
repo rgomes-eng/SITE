@@ -50,8 +50,8 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'bg-background-dark/80 backdrop-blur-xl shadow-[0_12px_40px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/10'
+        scrolled || mobileMenuOpen
+          ? 'bg-background-dark/95 backdrop-blur-xl shadow-[0_12px_40px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/10'
           : 'bg-transparent'
       )}
     >
@@ -114,9 +114,11 @@ export default function Header() {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               className="md:hidden p-2 text-gray-300 hover:text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
             </button>

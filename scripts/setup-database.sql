@@ -88,12 +88,12 @@ CREATE POLICY "Authenticated users can read work_with_us" ON work_with_us
 
 -- Insert sample projects (you can modify these)
 INSERT INTO projects (title, slug, short_description, description, image_url, category, is_featured, order_index) VALUES
-('Edificação Residencial', 'edificacao-residencial', 'Obra completa com alta qualidade de acabamento.', 'Projeto de edificação residencial com padrão de excelência em construção, utilizando técnicas modernas e materiais de alta qualidade.', '/illustrations/SITE_Residencial3_16x9.png', 'Construção', true, 1),
-('Reforma Corporativa', 'reforma-corporativa', 'Modernização de espaços comerciais.', 'Reforma completa de espaço corporativo com otimização de layout e modernização de instalações.', '/illustrations/[Projetos]Reforma Corporativa.png', 'Reformas', true, 2),
-('Infraestrutura Industrial', 'infraestrutura-industrial', 'Projeto com gestão BIM.', 'Infraestrutura industrial completa com gestão BIM para máxima precisão e eficiência.', '/illustrations/SITE_Tecnologia_Infra.png', 'Tecnologia', true, 3),
-('Condomínio Residencial', 'condominio-residencial', 'Construção de unidades habitacionais.', 'Desenvolvimento de condomínio residencial com múltiplas unidades e áreas comuns.', '/illustrations/SITE_OBRAGRANDE2.png', 'Construção', false, 4),
-('Manutenção Predial', 'manutencao-predial', 'Serviços preventivos em edificações.', 'Manutenção predial completa com serviços preventivos e corretivos.', '/illustrations/Reforma_Fachada.png', 'Manutenções', false, 5),
-('Centro Comercial', 'centro-comercial', 'Ampliação e adequações.', 'Ampliação e adequação de centro comercial com melhorias estruturais.', '/illustrations/SITE_ManutençãoShopping.png', 'Reformas', false, 6)
+('Edificação Residencial', 'edificacao-residencial', 'Obra completa com alta qualidade de acabamento.', 'Projeto de edificação residencial com padrão de excelência em construção, utilizando técnicas modernas e materiais de alta qualidade.', '/illustrations/residencial-destaque.webp', 'Construção', true, 1),
+('Reforma Corporativa', 'reforma-corporativa', 'Modernização de espaços comerciais.', 'Reforma completa de espaço corporativo com otimização de layout e modernização de instalações.', '/illustrations/reforma-corporativa.webp', 'Reformas', true, 2),
+('Infraestrutura Industrial', 'infraestrutura-industrial', 'Projeto com gestão BIM.', 'Infraestrutura industrial completa com gestão BIM para máxima precisão e eficiência.', '/illustrations/tecnologia-infra.webp', 'Tecnologia', true, 3),
+('Condomínio Residencial', 'condominio-residencial', 'Construção de unidades habitacionais.', 'Desenvolvimento de condomínio residencial com múltiplas unidades e áreas comuns.', '/illustrations/obra-grande.webp', 'Construção', false, 4),
+('Manutenção Predial', 'manutencao-predial', 'Serviços preventivos em edificações.', 'Manutenção predial completa com serviços preventivos e corretivos.', '/illustrations/reforma-fachada.webp', 'Manutenções', false, 5),
+('Centro Comercial', 'centro-comercial', 'Ampliação e adequações.', 'Ampliação e adequação de centro comercial com melhorias estruturais.', '/illustrations/manutencao-shopping.webp', 'Reformas', false, 6)
 ON CONFLICT (slug) DO NOTHING;
 
 -- Create updated_at trigger

@@ -9,9 +9,9 @@ type LogoProps = {
 }
 
 const sizeClasses: Record<NonNullable<LogoProps['size']>, { img: string; wrapper: string }> = {
-  sm: { img: 'h-[75px] w-auto', wrapper: 'h-[75px] px-4' },
-  md: { img: 'h-[90px] w-auto', wrapper: 'h-[90px] px-4.5' },
-  lg: { img: 'h-[105px] w-auto', wrapper: 'h-[105px] px-5' },
+  sm: { img: 'h-[52px] sm:h-[65px] w-auto', wrapper: 'h-[52px] sm:h-[65px] px-1 sm:px-3' },
+  md: { img: 'h-[60px] sm:h-[78px] w-auto', wrapper: 'h-[60px] sm:h-[78px] px-1 sm:px-4' },
+  lg: { img: 'h-[64px] sm:h-[84px] md:h-[96px] w-auto', wrapper: 'h-[64px] sm:h-[84px] md:h-[96px] px-1 sm:px-4' },
 }
 
 export default function Logo({ className, size = 'md', withLink = true }: LogoProps) {
@@ -24,7 +24,7 @@ export default function Logo({ className, size = 'md', withLink = true }: LogoPr
       )}
     >
       <Image
-        src="/Logomarca -Transparente-zoom.png"
+        src="/logo-rgomes.webp"
         alt="RGOMES Engenharia"
         width={414}
         height={166}

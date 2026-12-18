@@ -11,6 +11,7 @@ type FormData = {
   phone?: string
   subject?: string
   message: string
+  company_website?: string
 }
 
 const texts = {
@@ -107,6 +108,16 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-company-website">Website</label>
+        <input
+          id="contact-company-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('company_website')}
+        />
+      </div>
       <div>
         <label
           htmlFor="name"

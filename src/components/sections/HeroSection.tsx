@@ -58,7 +58,7 @@ export default function HeroSection() {
   return (
     <Section
       className="pt-28 pb-16"
-      backgroundImageSrc="/backgrounds/BIM_OFFICE_BG.png"
+      backgroundImageSrc="/backgrounds/bim-office.webp"
       backgroundImageAlt={imageAlt}
       overlayClassName="bg-background-dark/80"
     >
@@ -131,7 +131,7 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(232,117,10,0.25),transparent_55%)]" />
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(42,91,168,0.22),transparent_55%)]" />
               <Image
-                src="/illustrations/CampoObrasPagInicial.png"
+                src="/illustrations/campo-obras.webp"
                 alt={imageAlt}
                 width={1200}
                 height={900}

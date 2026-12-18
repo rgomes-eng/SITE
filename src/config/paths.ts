@@ -21,29 +21,29 @@ export const PATHS = {
 export const IMAGE_PATHS = {
   // Background images
   BACKGROUNDS: {
-    BIM_OFFICE: '/backgrounds/BIM_OFFICE_BG.png',
-    HERO: '/backgrounds/hero-bg.jpg',
-    CONTACT: '/backgrounds/contact-bg.jpg',
+    BIM_OFFICE: '/backgrounds/bim-office.webp',
+    HERO: '/backgrounds/bim-office.webp',
+    CONTACT: '/illustrations/secretaria.webp',
   },
   
   // Illustrations
   ILLUSTRATIONS: {
-    CAMPO_OBRAS: '/illustrations/CampoObrasPagInicial.png',
-    SECRETARIA: '/illustrations/Secretária.png',
-    OBRA_GRANDE: '/illustrations/SITE_OBRAGRANDE2.png',
-    RESIDENTIAL: '/illustrations/SITE_Residencial3_16x9.png',
-    REFORMA_CORPORATIVA: '/illustrations/[Projetos]Reforma Corporativa.png',
-    TECNOLOGIA_INFRA: '/illustrations/SITE_Tecnologia_Infra.png',
-    REFORMA_FACHADA: '/illustrations/Reforma_Fachada.png',
-    MANUTENCAO_SHOPPING: '/illustrations/SITE_ManutençãoShopping.png',
-    HOME_NIGHT: '/illustrations/HomeNight.png',
+    CAMPO_OBRAS: '/illustrations/campo-obras.webp',
+    SECRETARIA: '/illustrations/secretaria.webp',
+    OBRA_GRANDE: '/illustrations/obra-grande.webp',
+    RESIDENTIAL: '/illustrations/residencial-destaque.webp',
+    REFORMA_CORPORATIVA: '/illustrations/reforma-corporativa.webp',
+    TECNOLOGIA_INFRA: '/illustrations/tecnologia-infra.webp',
+    REFORMA_FACHADA: '/illustrations/reforma-fachada.webp',
+    MANUTENCAO_SHOPPING: '/illustrations/manutencao-shopping.webp',
+    HOME_NIGHT: '/illustrations/home-night.webp',
     PROJECTS_DEFAULT: '/illustrations/projects.svg',
   },
   
   // Icons and assets
   ICONS: {
-    LOGO: '/icons/logo.svg',
-    FAVICON: '/icons/favicon.ico',
+    LOGO: '/logo-rgomes.webp',
+    FAVICON: '/favicon.ico',
   },
 } as const
 
@@ -51,7 +51,6 @@ export const SOCIAL_LINKS = {
   WHATSAPP: 'https://wa.me/5592981242509',
   INSTAGRAM: 'https://instagram.com/rgomes.engenharia',
   FACEBOOK: 'https://facebook.com/engenhariargomes',
-  INSTAGRAM_ENG: 'https://instagram.com/engenharia.rgomes',
 } as const
 
 export const CONTACT_INFO = {

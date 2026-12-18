@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { checkRateLimit, getClientIp } from '@/lib/security'
 
 interface ConsentData {
   type: string
   accepted: boolean
-  timestamp: string
-  userAgent: string
-  ip?: string
+  timestamp?: string
+  userAgent?: string
   formData?: {
     name?: string
     email?: string
@@ -16,53 +16,53 @@ interface ConsentData {
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request)
+    if (!checkRateLimit(`consent:${ip}`, 20, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        { success: false, error: 'Muitas requisições.' },
+        { status: 429 }
+      )
+    }
+
     const body: ConsentData = await request.json()
-    
-    // Obter IP do usuário
-    const ip = request.headers.get('x-forwarded-for') || 
-               request.headers.get('x-real-ip') || 
-               'unknown'
-    
+    if (
+      typeof body.type !== 'string' ||
+      body.type.trim().length === 0 ||
+      body.type.length > 64 ||
+      typeof body.accepted !== 'boolean'
+    ) {
+      return NextResponse.json(
+        { success: false, error: 'Dados de consentimento inválidos.' },
+        { status: 400 }
+      )
+    }
+
     const consentRecord = {
-      type: body.type,
+      type: body.type.trim(),
       accepted: body.accepted,
-      timestamp: body.timestamp,
-      user_agent: body.userAgent,
+      timestamp: body.timestamp || new Date().toISOString(),
+      user_agent: typeof body.userAgent === 'string' ? body.userAgent.slice(0, 500) : '',
       ip_address: ip,
       source: 'trabalhe_conosco',
       form_data: body.formData || null,
     }
 
-    // Tentar salvar no Supabase
     try {
       const supabase = await createClient()
-      const { error } = await supabase
-        .from('consent_logs')
-        .insert(consentRecord)
+      const { error } = await supabase.from('consent_logs').insert(consentRecord)
 
       if (error) {
         console.error('Erro Supabase:', error)
-        // Continua mesmo com erro - temos localStorage como backup
       }
     } catch (dbError) {
       console.error('Erro ao conectar ao Supabase:', dbError)
-      // Não falha a requisição - localStorage serve como backup
     }
 
-    // Log no servidor (para auditoria)
-    console.log('[CONSENT]', {
-      type: body.type,
-      accepted: body.accepted,
-      timestamp: body.timestamp,
-      ip: ip?.substring(0, 10) + '...', // Parcial para privacidade
-    })
-
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       message: 'Consentimento registrado',
-      logged: true 
+      logged: true,
     })
-
   } catch (error) {
     console.error('Erro na API de consentimento:', error)
     return NextResponse.json(
@@ -72,12 +72,11 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Endpoint GET para verificar consentimentos (opcional)
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const type = searchParams.get('type')
-    
+
     if (!type) {
       return NextResponse.json(
         { success: false, error: 'Tipo não especificado' },
@@ -85,12 +84,10 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Aqui poderia verificar no banco, mas por enquanto retorna sucesso
-    return NextResponse.json({ 
-      success: true, 
-      message: 'Use localStorage para verificar consentimentos no cliente'
+    return NextResponse.json({
+      success: true,
+      message: 'Use localStorage para verificar consentimentos no cliente',
     })
-
   } catch (error) {
     console.error('Erro:', error)
     return NextResponse.json(

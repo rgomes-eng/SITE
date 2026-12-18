@@ -2,9 +2,9 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 
@@ -16,45 +16,55 @@ type LanguageContextValue = {
   toggleLanguage: () => void
 }
 
+const STORAGE_KEY = 'rgomes-language'
+const LANGUAGE_EVENT = 'rgomes-language-change'
+
 const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 )
 
+function getSnapshot(): Language {
+  if (typeof window === 'undefined') return 'pt'
+  const stored = window.localStorage.getItem(STORAGE_KEY)
+  if (stored === 'pt' || stored === 'en') return stored
+  return typeof navigator !== 'undefined' &&
+    navigator.language &&
+    navigator.language.toLowerCase().startsWith('en')
+    ? 'en'
+    : 'pt'
+}
+
+function getServerSnapshot(): Language {
+  return 'pt'
+}
+
+function subscribe(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {}
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) callback()
+  }
+  window.addEventListener('storage', onStorage)
+  window.addEventListener(LANGUAGE_EVENT, callback)
+  return () => {
+    window.removeEventListener('storage', onStorage)
+    window.removeEventListener(LANGUAGE_EVENT, callback)
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('pt')
+  const language = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const stored = window.localStorage.getItem(
-      'rgomes-language'
-    ) as Language | null
-
-    if (stored === 'pt' || stored === 'en') {
-      setLanguageState(stored)
-      return
+  const setLanguage = useCallback((value: Language) => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_KEY, value)
+      window.dispatchEvent(new Event(LANGUAGE_EVENT))
     }
-
-    const browserLang =
-      typeof navigator !== 'undefined' &&
-      navigator.language &&
-      navigator.language.toLowerCase().startsWith('en')
-        ? 'en'
-        : 'pt'
-
-    setLanguageState(browserLang)
   }, [])
 
-  const setLanguage = (value: Language) => {
-    setLanguageState(value)
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem('rgomes-language', value)
-    }
-  }
-
-  const toggleLanguage = () => {
-    setLanguageState((prev: 'pt' | 'en') => (prev === 'pt' ? 'en' : 'pt'))
-  }
+  const toggleLanguage = useCallback(() => {
+    const next: Language = getSnapshot() === 'pt' ? 'en' : 'pt'
+    setLanguage(next)
+  }, [setLanguage])
 
   return (
     <LanguageContext.Provider
@@ -76,4 +86,3 @@ export function useLanguage() {
   }
   return context
 }
-

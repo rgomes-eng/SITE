@@ -6,7 +6,7 @@ export const APP = {
   NAME: 'RGOMES Engenharia',
   SHORT_NAME: 'RGOMES',
   DESCRIPTION: 'Engenharia civil de excelência, unindo tradição construtiva e inovação tecnológica',
-  URL: process.env.NEXT_PUBLIC_APP_URL || 'https://rgomesengenharia.com',
+  URL: (process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://www.rgomesengenharia.com').replace(/\/+$/, ''),
   VERSION: '1.0.0',
 } as const
 

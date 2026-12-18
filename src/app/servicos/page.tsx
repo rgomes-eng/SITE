@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import NextImage from 'next/image'
 import { createClient } from '@/lib/supabase/server'
+import { normalizeAssetUrl } from '@/lib/utils'
 import {
   FaBuilding,
   FaHammer,
@@ -52,21 +53,21 @@ export default async function ServicosPage() {
           short_description:
             'Edificações residenciais, condomínios e projetos de grande porte com engenharia de excelência.',
           icon: 'FaBuilding',
-          image_url: '/illustrations/SITE_Residencial3_16x9.png',
+          image_url: '/illustrations/residencial-destaque.webp',
         },
         {
           slug: 'reformas',
           title: 'Reformas',
           short_description: 'Reformas corporativas com zero downtime e centro comercial com operação contínua.',
           icon: 'FaHammer',
-          image_url: '/illustrations/[Projetos]Reforma Corporativa.png',
+          image_url: '/illustrations/reforma-corporativa.webp',
         },
         {
           slug: 'manutencoes',
           title: 'Manutenções',
           short_description: 'Manutenção predial por demanda ou contratual para edifícios comerciais e residenciais.',
           icon: 'FaTools',
-          image_url: '/illustrations/Reforma_Fachada.png',
+          image_url: '/illustrations/reforma-fachada.webp',
         },
         {
           slug: 'tecnologia',
@@ -74,21 +75,21 @@ export default async function ServicosPage() {
           short_description:
             'Infraestrutura industrial, redes, sistemas de segurança e automação elétrica.',
           icon: 'FaLaptopCode',
-          image_url: '/illustrations/SITE_Tecnologia_Infra.png',
+          image_url: '/illustrations/tecnologia-infra.webp',
         },
         {
           slug: 'gestao-projetos',
           title: 'Gestão de Projetos',
           short_description: 'Planejamento e acompanhamento técnico.',
           icon: 'FaProjectDiagram',
-          image_url: '/illustrations/SITE_Gestão2.png',
+          image_url: '/illustrations/gestao-projetos.webp',
         },
         {
           slug: 'quick-services',
           title: 'Quick Service',
           short_description: 'Reformas rápidas e especializadas.',
           icon: 'FaBolt',
-          image_url: '/illustrations/[Quick]Revisão_Elétrica.png',
+          image_url: '/illustrations/quick-eletrica.webp',
         },
       ]
 
@@ -124,7 +125,7 @@ export default async function ServicosPage() {
                   {/* Service Image */}
                   <div className="aspect-video relative overflow-hidden">
                     <NextImage
-                      src={service.image_url || '/illustrations/projects.svg'}
+                      src={normalizeAssetUrl(service.image_url) || '/illustrations/projects.svg'}
                       alt={service.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

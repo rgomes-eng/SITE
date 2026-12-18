@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
+import { normalizeAssetUrl } from '@/lib/utils'
 import { FaBuilding, FaHammer, FaTools, FaProjectDiagram, FaLaptopCode } from 'react-icons/fa'
 
 const iconMap: Record<string, typeof FaBuilding> = {
@@ -24,7 +25,7 @@ const serviceContent: Record<string, {
     title: 'Construção',
     subtitle: 'Engenharia de excelência para edificações de todos os portes',
     description: 'Na RGomes Engenharia, oferecemos suporte completo em todas as etapas da construção da sua edificação comercial ou residencial. Desde o levantamento inicial das suas necessidades até a entrega final, nossa equipe acompanha cada fase com dedicação e expertise: concepção do projeto personalizado, elaboração de projetos arquitetônicos e complementares, aprovações em todos os órgãos competentes, execução da obra com gerenciamento profissional, controle de qualidade rigoroso, acompanhamento pós-obra e garantia estendida. Sua visão se torna realidade com o apoio de quem entende e executa com excelência.',
-    image_url: '/illustrations/SITE_Residencial3_16x9.png',
+    image_url: '/illustrations/residencial-destaque.webp',
     features: [
       'Edificação Residencial completa',
       'Condomínios Residenciais com aprovações legais',
@@ -40,7 +41,7 @@ const serviceContent: Record<string, {
     title: 'Reformas',
     subtitle: 'Transformação de espaços com operação contínua',
     description: 'Expertise em reformas corporativas com zero downtime operacional e centros comerciais com operação ininterrupta. Utilizamos metodologias avançadas como Lean Construction e Phased Execution para garantir que seu negócio continue funcionando durante as intervenções.',
-    image_url: '/illustrations/[Projetos]Reforma Corporativa.png',
+    image_url: '/illustrations/reforma-corporativa.webp',
     features: [
       'Reformas corporativas sem paralisar operações',
       'Centros comerciais com operação contínua',
@@ -56,7 +57,7 @@ const serviceContent: Record<string, {
     title: 'Manutenções',
     subtitle: 'Soluções completas para preservação e valorização',
     description: 'Serviços especializados de manutenção predial por demanda ou contratual, adaptáveis para edifícios comerciais e residenciais. Oferecemos ciclo completo de manutenção com levantamento de necessidades, checklists personalizados e acompanhamento técnico contínuo.',
-    image_url: '/illustrations/Reforma_Fachada.png',
+    image_url: '/illustrations/reforma-fachada.webp',
     features: [
       'Manutenção por demanda ou contratual',
       'Levantamento técnico de necessidades',
@@ -72,7 +73,7 @@ const serviceContent: Record<string, {
     title: 'Gestão de Projetos',
     subtitle: 'Planejamento e acompanhamento técnico especializado',
     description: 'Planejamento e acompanhamento técnico completo para projetos de engenharia civil.',
-    image_url: '/illustrations/SITE_Gestão2.png',
+    image_url: '/illustrations/gestao-projetos.webp',
     features: [
       'Planejamento e cronograma',
       'Controle orçamentário',
@@ -85,7 +86,7 @@ const serviceContent: Record<string, {
     title: 'Soluções de Tecnologia',
     subtitle: 'Infraestrutura e automação para operações eficientes',
     description: 'Expertise em infraestrutura industrial, redes de computadores, sistemas de segurança e automação elétrica. Oferecemos soluções completas de tecnologia que podem ser executadas sem paralisar as operações corporativas, com SLA precisos e garantia de qualidade.',
-    image_url: '/illustrations/SITE_Tecnologia_Infra.png',
+    image_url: '/illustrations/tecnologia-infra.webp',
     features: [
       'Infraestrutura de redes e servidores',
       'Sistemas de segurança CFTV e alarmes',
@@ -136,7 +137,7 @@ export default async function ServicoPage({ params }: { params: Promise<{ slug: 
   const title = service?.title || fallbackContent?.title || slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   const subtitle = service?.subtitle || fallbackContent?.subtitle || ''
   const description = service?.description || fallbackContent?.description || 'Serviço de engenharia civil com excelência e tecnologia.'
-  const imageUrl = service?.image_url || fallbackContent?.image_url || null
+  const imageUrl = normalizeAssetUrl(service?.image_url) || fallbackContent?.image_url || null
   const features = (service?.features as string[]) || fallbackContent?.features || []
 
   return (

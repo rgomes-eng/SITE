@@ -74,7 +74,7 @@ export default function QuickServicesPage() {
   const pageSubtitle = 'Serviços rápidos com SLA definido'
   const pageDescription = 'Solicite um orçamento para serviços de manutenção e pequenas reformas com prazo garantido.'
   const contactTitle = 'Solicitar Orçamento'
-  const slaLabel = 'Prazo (Padrão Popular)'
+  const slaLabel = 'Prazo estimado'
   const selectServiceLabel = 'Selecionar serviço'
   const requestQuoteLabel = 'Solicitar orçamento'
 
@@ -83,6 +83,7 @@ export default function QuickServicesPage() {
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [companyWebsite, setCompanyWebsite] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -108,6 +109,7 @@ export default function QuickServicesPage() {
           phone: phone || undefined,
           subject: `Orçamento Quick Service - ${selectedServiceTitle || 'Geral'}`,
           message: fullMessage,
+          company_website: companyWebsite,
         }),
       })
 
@@ -164,7 +166,7 @@ export default function QuickServicesPage() {
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ delay: 0.1 }}
                 className={`overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 hover:ring-primary/30 hover:bg-white/[0.07] transition-all cursor-pointer ${
                   selectedService === service.id ? 'ring-primary ring-2' : ''
@@ -175,12 +177,12 @@ export default function QuickServicesPage() {
                 <div className="h-40 w-full relative overflow-hidden">
                   <Image
                     src={
-                      service.id === 'revisao-eletrica' ? '/illustrations/[Quick]Revisão_Elétrica.png' :
-                      service.id === 'forro-gesso-drywall' ? '/illustrations/[Quick]_Forro de Gesso e Drywall.png' :
-                      service.id === 'vidros-esquadrias' ? '/illustrations/[Quick]_Vidros e esquadrias.png' :
-                      service.id === 'acabamentos' ? '/illustrations/[Quick]_Serviços de acabamento.png' :
-                      service.id === 'pintura' ? '/illustrations/{Quick]PinturaGeral.png' :
-                      '/illustrations/[Quick]Instalações Hidro.jpg'
+                      service.id === 'revisao-eletrica' ? '/illustrations/quick-eletrica.webp' :
+                      service.id === 'forro-gesso-drywall' ? '/illustrations/quick-drywall.webp' :
+                      service.id === 'vidros-esquadrias' ? '/illustrations/quick-vidros.webp' :
+                      service.id === 'acabamentos' ? '/illustrations/quick-acabamentos.webp' :
+                      service.id === 'pintura' ? '/illustrations/quick-pintura.webp' :
+                      '/illustrations/quick-hidraulica.webp'
                     }
                     alt={service.title}
                     fill
@@ -222,7 +224,7 @@ export default function QuickServicesPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1 }}
             className="max-w-2xl mx-auto"
           >
             <div className="p-8 rounded-3xl bg-white/5 ring-1 ring-white/10">
@@ -240,12 +242,24 @@ export default function QuickServicesPage() {
                 </div>
               ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="qs-company-website">Website</label>
+                  <input
+                    id="qs-company-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={companyWebsite}
+                    onChange={(e) => setCompanyWebsite(e.target.value)}
+                  />
+                </div>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label htmlFor="qs-name" className="block text-sm font-medium text-gray-300 mb-2">
                       Nome *
                     </label>
                     <input
+                      id="qs-name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -255,10 +269,11 @@ export default function QuickServicesPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
+                    <label htmlFor="qs-phone" className="block text-sm font-medium text-gray-300 mb-2">
                       Telefone
                     </label>
                     <input
+                      id="qs-phone"
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
@@ -269,10 +284,11 @@ export default function QuickServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label htmlFor="qs-email" className="block text-sm font-medium text-gray-300 mb-2">
                       E-mail *
                     </label>
                     <input
+                      id="qs-email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -283,10 +299,11 @@ export default function QuickServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label htmlFor="qs-service" className="block text-sm font-medium text-gray-300 mb-2">
                       Serviço Selecionado
                     </label>
                     <select
+                      id="qs-service"
                       className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-primary/50 transition-colors"
                       value={selectedService || ''}
                       onChange={(e) => setSelectedService(e.target.value)}
@@ -295,7 +312,7 @@ export default function QuickServicesPage() {
                         {selectServiceLabel}
                       </option>
                       {quickServices.map((service) => (
-                        <option key={service.id} value={service.id}>
+                        <option key={service.id} value={service.id} className="bg-gray-800">
                           {service.title}
                         </option>
                       ))}
@@ -303,13 +320,15 @@ export default function QuickServicesPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
-                    Descrição do Serviço
+                  <label htmlFor="qs-message" className="block text-sm font-medium text-gray-300 mb-2">
+                    Descrição do Serviço *
                   </label>
                   <textarea
+                    id="qs-message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    required
                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary/50 transition-colors resize-none"
                     placeholder="Descreva o serviço que você precisa"
                   />

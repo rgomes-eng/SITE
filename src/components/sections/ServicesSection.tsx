@@ -117,7 +117,7 @@ export default function ServicesSection() {
   return (
     <Section
       id="servicos"
-      className="py-20"
+      className="py-20 scroll-mt-28 md:scroll-mt-32"
       backgroundImageAlt={imageAlt}
     >
       <div className="absolute inset-0 bg-background-card/35" />
@@ -129,7 +129,7 @@ export default function ServicesSection() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1 }}
             className="lg:col-span-5"
           >
             <p className="text-primary font-semibold mb-4">{sectionLabel}</p>
@@ -143,7 +143,7 @@ export default function ServicesSection() {
             <div className="relative rounded-3xl bg-white/5 ring-1 ring-white/10 overflow-hidden">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(232,117,10,0.22),transparent_55%)]" />
               <Image
-                src="/backgrounds/BIM_OFFICE_BG.png"
+                src="/backgrounds/bim-office.webp"
                 alt={imageAlt}
                 width={1200}
                 height={900}
@@ -167,7 +167,7 @@ export default function ServicesSection() {
                 key={service.slug}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ delay: i * 0.06 }}
               >
                 <Link

@@ -35,7 +35,7 @@ export default async function ProjetosPage() {
           title: 'Edificação Residencial',
           slug: 'edificacao-residencial',
           short_description: 'Obra completa com alta qualidade.',
-          image_url: '/illustrations/SITE_Residencial3_16x9.png',
+          image_url: '/illustrations/residencial-destaque.webp',
           category: 'Construção',
         },
         {
@@ -43,7 +43,7 @@ export default async function ProjetosPage() {
           title: 'Reforma Corporativa',
           slug: 'reforma-corporativa',
           short_description: 'Modernização de espaços comerciais.',
-          image_url: '/illustrations/[Projetos]Reforma Corporativa.png',
+          image_url: '/illustrations/reforma-corporativa.webp',
           category: 'Reformas',
         },
         {
@@ -51,7 +51,7 @@ export default async function ProjetosPage() {
           title: 'Infraestrutura Industrial',
           slug: 'infraestrutura-industrial',
           short_description: 'Projeto com gestão BIM.',
-          image_url: '/illustrations/SITE_Tecnologia_Infra.png',
+          image_url: '/illustrations/tecnologia-infra.webp',
           category: 'Tecnologia',
         },
         {
@@ -59,7 +59,7 @@ export default async function ProjetosPage() {
           title: 'Condomínio Residencial',
           slug: 'condominio-residencial',
           short_description: 'Construção de unidades habitacionais.',
-          image_url: '/illustrations/SITE_OBRAGRANDE2.png',
+          image_url: '/illustrations/obra-grande.webp',
           category: 'Construção',
         },
         {
@@ -67,7 +67,7 @@ export default async function ProjetosPage() {
           title: 'Manutenção Predial',
           slug: 'manutencao-predial',
           short_description: 'Serviços preventivos em edificações.',
-          image_url: '/illustrations/Reforma_Fachada.png',
+          image_url: '/illustrations/reforma-fachada.webp',
           category: 'Manutenções',
         },
         {
@@ -75,7 +75,7 @@ export default async function ProjetosPage() {
           title: 'Centro Comercial',
           slug: 'centro-comercial',
           short_description: 'Ampliação e adequações.',
-          image_url: '/illustrations/SITE_ManutençãoShopping.png',
+          image_url: '/illustrations/manutencao-shopping.webp',
           category: 'Reformas',
         },
       ]

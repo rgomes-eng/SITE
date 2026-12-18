@@ -6,6 +6,7 @@ import Container from '@/components/common/Container'
 import Section from '@/components/common/Section'
 import { FaWhatsapp, FaPhone, FaInstagram, FaEnvelope } from 'react-icons/fa'
 import { useLanguage } from '@/context/LanguageContext'
+import { CONTACT } from '@/constants/app'
 
 export default function ContactSection() {
   const { language } = useLanguage()
@@ -28,7 +29,7 @@ export default function ContactSection() {
   return (
     <Section
       id="contato"
-      className="py-20"
+      className="py-20 scroll-mt-28 md:scroll-mt-32"
       backgroundImageAlt={content[language].imageAlt}
     >
       <div className="absolute inset-0 bg-background-card/35" />
@@ -49,7 +50,7 @@ export default function ContactSection() {
             <div className="relative rounded-3xl bg-white/5 ring-1 ring-white/10 overflow-hidden">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(42,91,168,0.22),transparent_55%)]" />
               <Image
-                src="/illustrations/Secretária.png"
+                src="/illustrations/secretaria.webp"
                 alt={content[language].imageAlt}
                 width={1200}
                 height={900}
@@ -60,39 +61,39 @@ export default function ContactSection() {
             {/* Contact Information */}
             <div className="mt-8 space-y-4">
               <a
-                href="tel:+5592981242509"
+                href={`tel:+${CONTACT.PHONE.WHATSAPP}`}
                 className="flex items-center gap-3 text-gray-300 hover:text-primary transition-colors"
               >
                 <FaPhone className="text-primary" size={20} />
-                <span className="text-sm">(92) 98124-2509</span>
+                <span className="text-sm">{CONTACT.PHONE.FORMATTED}</span>
               </a>
               
               <a
-                href="mailto:contato@rgomesengenharia.com"
+                href={`mailto:${CONTACT.EMAIL.PRIMARY}`}
                 className="flex items-center gap-3 text-gray-300 hover:text-primary transition-colors"
               >
                 <FaEnvelope className="text-primary" size={20} />
-                <span className="text-sm">contato@rgomesengenharia.com</span>
+                <span className="text-sm">{CONTACT.EMAIL.PRIMARY}</span>
               </a>
               
               <a
-                href="https://wa.me/5592981242509"
+                href={CONTACT.SOCIAL.WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-gray-300 hover:text-primary transition-colors"
               >
                 <FaWhatsapp className="text-green-500" size={20} />
-                <span className="text-sm">(92) 98124-2509</span>
+                <span className="text-sm">{CONTACT.PHONE.FORMATTED}</span>
               </a>
               
               <a
-                href="https://instagram.com/engenharia.rgomes"
+                href={CONTACT.SOCIAL.INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-gray-300 hover:text-pink-500 transition-colors"
               >
                 <FaInstagram className="text-pink-500" size={20} />
-                <span className="text-sm">@engenharia.rgomes</span>
+                <span className="text-sm">@rgomes.engenharia</span>
               </a>
             </div>
           </div>

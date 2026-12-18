@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { FaArrowRight } from 'react-icons/fa'
 import Container from '@/components/common/Container'
 import { useLanguage } from '@/context/LanguageContext'
+import { normalizeAssetUrl } from '@/lib/utils'
 
 interface Project {
   id: string
@@ -59,13 +60,13 @@ function getPlaceholderImage(project: Project): string {
   const cat = (project.category || '').toLowerCase()
   const slug = (project.slug || '').toLowerCase()
   if (cat.includes('construção') || cat.includes('construcao') || slug.includes('edificacao-residencial')) {
-    return '/illustrations/HomeNight.png'
+    return '/illustrations/home-night.webp'
   }
   if (cat.includes('reforma') || slug.includes('reforma') || slug.includes('manutencao-predial')) {
-    return '/illustrations/[Projetos]Reforma Corporativa.png'
+    return '/illustrations/reforma-corporativa.webp'
   }
   if (cat.includes('tecnologia') || slug.includes('infraestrutura-industrial')) {
-    return '/illustrations/SITE_Tecnologia_Infra.png'
+    return '/illustrations/tecnologia-infra.webp'
   }
   return '/illustrations/projects.svg'
 }
@@ -164,7 +165,7 @@ export default function ProjectsSection({ projects = [] }: ProjectsSectionProps)
                 <div className="aspect-video relative overflow-hidden">
                   {project.image_url ? (
                     <Image
-                      src={project.image_url}
+                      src={normalizeAssetUrl(project.image_url) || getPlaceholderImage(project)}
                       alt={project.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

@@ -129,7 +129,7 @@ export default function SobrePage() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/illustrations/SITE_OBRAGRANDE2.png"
+          src="/illustrations/obra-grande.webp"
           alt="Obra de grande porte"
           fill
           className="object-cover opacity-20"
